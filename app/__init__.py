@@ -1,0 +1,1 @@
+"""PRD Analyzer application."""

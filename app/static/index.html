@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PRD Analyzer</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">REQUIREMENTS ENGINEERING WORKBENCH</p>
+      <h1>PRD Analyzer</h1>
+      <p class="lede">Turn a PRD into traceable, testable requirements with a sequential four-agent review.</p>
+    </header>
+    <section class="panel">
+      <h2>Analyze a document</h2>
+      <p>Upload one PDF, DOCX, JPG/JPEG, or PNG file (maximum 5 MB).</p>
+      <form id="upload-form">
+        <label class="drop-zone" for="file-input">
+          <span class="upload-mark">↑</span>
+          <strong id="file-label">Choose a PRD document</strong>
+          <span>PDF · DOCX · JPG · PNG · up to 5 MB</span>
+          <input id="file-input" name="file" type="file" accept=".pdf,.docx,.jpg,.jpeg,.png" required>
+        </label>
+        <button id="submit-button" type="submit">Analyze PRD</button>
+      </form>
+      <p id="error" class="error" role="alert"></p>
+    </section>
+    <section id="progress-panel" class="panel hidden">
+      <div class="section-title"><h2>Analysis progress</h2><span id="status-label">Waiting</span></div>
+      <ol id="progress-list" class="progress-list">
+        <li>Agent 1 — Reader &amp; MoSCoW prioritizer</li>
+        <li>Agent 2 — Ambiguity detector &amp; rewriter</li>
+        <li>Agent 3 — Structure auditor</li>
+        <li>Agent 4 — Final PRD consolidation</li>
+      </ol>
+    </section>
+    <section id="results-panel" class="panel hidden">
+      <div class="section-title">
+        <h2>Agent outputs</h2>
+        <div class="downloads">
+          <a data-format="md">Markdown</a>
+          <a data-format="docx">DOCX</a>
+          <a data-format="pdf">PDF</a>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="Agent result tabs">
+        <button class="tab active" data-tab="agent1">1 · Reader</button>
+        <button class="tab" data-tab="agent2">2 · Refinement</button>
+        <button class="tab" data-tab="agent3">3 · Structure</button>
+        <button class="tab" data-tab="agent4">4 · Final PRD</button>
+      </nav>
+      <pre id="output" class="output"></pre>
+    </section>
+    <footer>Files are processed for this analysis only. Uploaded file content is not logged or retained.</footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
