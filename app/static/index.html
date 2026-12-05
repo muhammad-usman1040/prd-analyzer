@@ -8,27 +8,43 @@
 </head>
 <body>
   <main class="shell">
-    <header>
-      <p class="eyebrow">REQUIREMENTS ENGINEERING WORKBENCH</p>
-      <h1>PRD Analyzer</h1>
-      <p class="lede">Turn a PRD into traceable, testable requirements with a sequential four-agent review.</p>
+    <header class="masthead">
+      <div class="brand-mark" aria-hidden="true">PRD</div>
+      <div class="masthead-copy">
+        <p class="eyebrow">REQUIREMENTS ENGINEERING</p>
+        <h1>PRD Analyzer</h1>
+        <p class="lede">A structured review for clearer, traceable requirements.</p>
+      </div>
+      <p class="engineers"><span>ENGINEERS</span><strong>Salma &amp; Usman</strong></p>
     </header>
-    <section class="panel">
-      <h2>Analyze a document</h2>
-      <p>Upload one PDF, DOCX, JPG/JPEG, or PNG file (maximum 5 MB).</p>
+    <section class="panel upload-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="section-kicker"><span>01</span> DOCUMENT INPUT</p>
+          <h2>Analyze a document</h2>
+          <p>One file per analysis. PDF, DOCX, JPG/JPEG, or PNG, up to 5 MB.</p>
+        </div>
+      </div>
       <form id="upload-form">
-        <label class="drop-zone" for="file-input">
-          <span class="upload-mark">↑</span>
-          <strong id="file-label">Choose a PRD document</strong>
-          <span>PDF · DOCX · JPG · PNG · up to 5 MB</span>
-          <input id="file-input" name="file" type="file" accept=".pdf,.docx,.jpg,.jpeg,.png" required>
+        <label class="drop-zone" id="drop-zone" for="file-input">
+          <span class="upload-mark" aria-hidden="true">+</span>
+          <strong id="file-label">Drop your PRD here</strong>
+          <span id="file-detail" class="file-detail">or click to browse · PDF, DOCX, JPG, PNG</span>
+          <input id="file-input" name="file" type="file" accept=".pdf,.docx,.jpg,.jpeg,.png" required aria-describedby="file-meta">
         </label>
-        <button id="submit-button" type="submit">Analyze PRD</button>
+        <div class="form-actions">
+          <p id="file-meta" class="file-meta" aria-live="polite"></p>
+          <button id="clear-file" class="clear-file hidden" type="button">Remove file</button>
+          <button id="submit-button" type="submit">Analyze PRD <span aria-hidden="true">&#8594;</span></button>
+        </div>
       </form>
       <p id="error" class="error" role="alert"></p>
     </section>
     <section id="progress-panel" class="panel hidden">
-      <div class="section-title"><h2>Analysis progress</h2><span id="status-label">Waiting</span></div>
+      <div class="section-title">
+        <div><p class="section-kicker"><span>02</span> REVIEW PIPELINE</p><h2>Analysis progress</h2></div>
+        <span id="status-label" role="status" aria-live="polite">Waiting</span>
+      </div>
       <ol id="progress-list" class="progress-list">
         <li>Agent 1 — Reader &amp; MoSCoW prioritizer</li>
         <li>Agent 2 — Ambiguity detector &amp; rewriter</li>
@@ -38,11 +54,11 @@
     </section>
     <section id="results-panel" class="panel hidden">
       <div class="section-title">
-        <h2>Agent outputs</h2>
-        <div class="downloads">
-          <a data-format="md">Markdown</a>
-          <a data-format="docx">DOCX</a>
-          <a data-format="pdf">PDF</a>
+        <div><p class="section-kicker"><span>03</span> ANALYSIS RESULTS</p><h2>Agent outputs</h2></div>
+        <div class="downloads" aria-label="Download final specification">
+          <a data-format="md" aria-disabled="true">Markdown</a>
+          <a data-format="docx" aria-disabled="true">DOCX</a>
+          <a data-format="pdf" aria-disabled="true">PDF</a>
         </div>
       </div>
       <nav class="tabs" aria-label="Agent result tabs">
@@ -51,9 +67,9 @@
         <button class="tab" data-tab="agent3">3 · Structure</button>
         <button class="tab" data-tab="agent4">4 · Final PRD</button>
       </nav>
-      <pre id="output" class="output"></pre>
+      <pre id="output" class="output" aria-live="polite"></pre>
     </section>
-    <footer>Files are processed for this analysis only. Uploaded file content is not logged or retained.</footer>
+    <footer><span class="footer-rule"></span><span>Files are processed for this analysis only and are not retained.</span></footer>
   </main>
   <script src="/static/app.js"></script>
 </body>
